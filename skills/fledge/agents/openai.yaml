@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fledge · 知渡"
+  short_description: "带你精读论文、审查研究假设，通过独立输出检验理解并及时纠错"
+  default_prompt: "$fledge 进入科研学习模式，结合当前课题带我读论文并检验我的理解。"

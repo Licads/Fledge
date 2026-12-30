@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>缓存与延迟 · 知渡</title>
+<style>body{background:#fcfaf4;color:#192337;font:17px/1.7 system-ui;margin:6vh auto;padding:0 5%;max-width:670px}header{background:#192337;color:#fff;padding:24px;border-radius:16px}small{color:#ffbe85}h1{margin:6px 0;font-size:clamp(22px,5vw,34px)}table{width:100%;border-collapse:collapse;margin:24px 0}td,th{padding:10px 4px;text-align:center;border-bottom:1px solid #bcae9c}select{font:inherit;padding:6px 12px}output{display:block;padding:16px;margin:18px 0;background:#daf1e6;border-radius:10px}tr.pick{background:#fff3df;font-weight:bold}</style>
+<header><small>FLEDGE　/　知渡　·　教学模拟 v1</small><h1>打开缓存，能节省多少时间？</h1>延迟是从发出请求到收到响应的时间，单位为毫秒（ms）。</header>
+<p>四次模拟测试使用相同的输入。试着选两行，只改变你想研究的因素。</p>
+<table><thead><tr><th>测试</th><th>线程数</th><th>缓存</th><th>延迟 (ms)</th></tr></thead><tbody>
+<tr><td>A</td><td>1</td><td>关</td><td>120</td></tr>
+<tr><td>B</td><td>4</td><td>关</td><td>100</td></tr>
+<tr><td>C</td><td>1</td><td>开</td><td>90</td></tr>
+<tr><td>D</td><td>4</td><td>开</td><td>75</td></tr></tbody></table>
+<label>从 <select id="start"></select></label>　<label>到 <select id="end"></select></label>
+<output aria-live="polite"></output><details><summary>对照与局限</summary>固定线程数后，单线程节省 30 ms，四线程节省 25 ms。每个条件只有一次模拟结果，无法估计实际运行时的波动。</details>
+<script>
+const rows=Array.from(document.querySelectorAll('tbody tr')), data=rows.map(r=>Array.from(r.cells,c=>c.textContent));
+function compare(a,b){
+ if(a[0]===b[0])return '请选择不同的两行。';
+ const diff=b[3]-a[3], changes=['线程数','缓存'].filter((_,i)=>a[i+1]!==b[i+1]);
+ return '延迟'+(diff>0?'增加':'减少')+Math.abs(diff)+' ms。'+changes.join('和')+(changes.length===2?'同时改变，无法单独归因。':'改变，另一项设置相同。');
+}
+const inputs=Array.from(document.querySelectorAll('select'));
+function update(){const [a,b]=inputs.map(s=>s.selectedIndex);rows.forEach((r,i)=>r.classList.toggle('pick',i===a||i===b));document.querySelector('output').textContent=compare(data[a],data[b])}
+inputs.forEach((s,i)=>{data.forEach(d=>s.add(new Option(d[0])));s.selectedIndex=i*3;s.onchange=update});update()
+</script></html>

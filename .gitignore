@@ -1,0 +1,8 @@
+private/
+.env*
+*.log
+.DS_Store
+desktop.ini
+node_modules/
+*.bak
+*.tmp
